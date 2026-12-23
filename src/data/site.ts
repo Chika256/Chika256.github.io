@@ -6,5 +6,5 @@ export const site = {
   github: 'https://github.com/Chika256',
   linkedin: 'https://www.linkedin.com/in/chika-edaki-5672b3226/',
   // Base64, decoded in the browser, so the address is not plain text for scrapers.
-  emailEncoded: '',
+  emailEncoded: 'Q2hpa2FlZGFraTIwQGdtYWlsLmNvbQ==',
 };
