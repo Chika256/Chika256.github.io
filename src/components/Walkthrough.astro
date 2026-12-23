@@ -1,0 +1,28 @@
+---
+// Shows a still first; the animated image only loads and plays when asked.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { still: ImageMetadata; animation: ImageMetadata; alt: string }
+const { still, animation, alt } = Astro.props;
+---
+
+<figure data-walkthrough data-animation={animation.src}>
+  <Image src={still} alt={alt} width={960} height={600} format="webp" loading="eager" fetchpriority="high" class="w-full rounded-lg border border-line" />
+  <figcaption class="mt-3">
+    <button type="button" class="btn" aria-pressed="false">Play walkthrough</button>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-walkthrough]').forEach((figure) => {
+    const img = figure.querySelector('img')!;
+    const button = figure.querySelector('button')!;
+    const still = img.src;
+    button.addEventListener('click', () => {
+      const playing = button.getAttribute('aria-pressed') !== 'true';
+      img.src = playing ? figure.dataset.animation! : still;
+      button.setAttribute('aria-pressed', String(playing));
+      button.textContent = playing ? 'Stop walkthrough' : 'Play walkthrough';
+    });
+  });
+</script>

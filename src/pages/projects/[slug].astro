@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import TagList from '../../components/TagList.astro';
+import Walkthrough from '../../components/Walkthrough.astro';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('projects')).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { title, summary, stack, highlight, label, video, walkthrough, image, imageAlt } = project.data;
+const { Content } = await render(project);
+const share = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const poster = video ? await getImage({ src: image, width: 1280, format: 'webp' }) : undefined;
+---
+
+<Base title={`${title} | Chika Edaki`} description={summary} image={share.src}>
+  <article class="wrap py-12 sm:py-16">
+    <a class="link inline-block py-2" href="/#projects">All projects</a>
+    <header class="mt-6 max-w-3xl">
+      {label && <p class="text-muted">{label}</p>}
+      <h1 class="mt-2 text-4xl sm:text-5xl">{title}</h1>
+      <p class="mt-5 text-xl text-muted">{summary}</p>
+      <p class="mt-5 border-l-2 border-accent pl-3 font-medium">{highlight}</p>
+      <div class="mt-6"><ProjectLinks project={project} /></div>
+    </header>
+
+    <div id="demo" class="mt-10 max-w-4xl">
+      {video ? (
+        <video controls muted playsinline preload="metadata" poster={poster?.src} width="1920" height="1080" aria-label={`${title} demo video, no sound`} class="h-auto w-full rounded-lg border border-line">
+          <source src={video} type="video/mp4" />
+          <a href={video}>Download the demo video</a>
+        </video>
+      ) : walkthrough ? (
+        <Walkthrough still={image} animation={walkthrough} alt={imageAlt} />
+      ) : (
+        <Image src={image} alt={imageAlt} width={1280} widths={[400, 800, 1280]} sizes="(min-width: 960px) 896px, 92vw" format="webp" loading="eager" fetchpriority="high" class="w-full rounded-lg border border-line" />
+      )}
+    </div>
+
+    <div class="mt-10 max-w-3xl"><TagList items={stack} label="Stack" /></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
