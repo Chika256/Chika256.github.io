@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+.env
+.env.*
+.DS_Store
+.claude/
+
+# Private brief: contains contact details, and this repo is public
+portfolio_build_prompt.md

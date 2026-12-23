@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --bg: #fbfcfc;
+  --surface: #f0f4f5;
+  --line: #d3dcdf;
+  --ink: #142024;
+  --muted: #4c5c62;
+  --accent: #0b6274;
+  --on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0e1517;
+    --surface: #172124;
+    --line: #2c3a3f;
+    --ink: #e8eef0;
+    --muted: #a3b2b7;
+    --accent: #74c9da;
+    --on-accent: #08191d;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1517;
+  --surface: #172124;
+  --line: #2c3a3f;
+  --ink: #e8eef0;
+  --muted: #a3b2b7;
+  --accent: #74c9da;
+  --on-accent: #08191d;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-semibold tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent; }
+  .btn-primary { @apply border-accent bg-accent text-on-accent hover:text-on-accent hover:underline; }
+  .link { @apply text-accent underline underline-offset-4 hover:decoration-2; }
+  .section { @apply border-t border-line py-16 sm:py-24; }
+  .section-title { @apply text-2xl sm:text-3xl; }
+
+  /* Case study body, rendered from Markdown */
+  .prose { @apply max-w-3xl leading-relaxed; }
+  .prose h2 { @apply mt-12 mb-3 text-2xl; }
+  .prose p { @apply my-4; }
+  .prose ul { @apply my-4 list-disc space-y-2 pl-5; }
+  .prose a { @apply text-accent underline underline-offset-4; }
+  .prose code { @apply rounded bg-surface px-1.5 py-0.5 text-[0.9em]; }
+
+  /* Architecture diagram: <ol class="flow"><li><strong>Step</strong> detail</li></ol> */
+  .flow { @apply my-6; }
+  .flow li { @apply relative rounded-md border border-line bg-surface px-4 py-3 text-muted; }
+  .flow li strong { @apply block text-ink; }
+  .flow li + li { @apply mt-9; }
+  .flow li + li::before { content: '↓' / ''; @apply absolute -top-8 left-4 text-xl text-accent; }
+}
