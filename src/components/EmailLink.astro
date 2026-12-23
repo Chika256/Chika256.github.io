@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+---
+
+{site.emailEncoded && (
+  <a class="btn btn-primary" href="/#contact" data-email={site.emailEncoded}>Email me</a>
+  <noscript><p>Email needs JavaScript here. You can reach me on LinkedIn instead.</p></noscript>
+)}
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((link) => {
+    link.href = `mailto:${atob(link.dataset.email!)}`;
+  });
+</script>

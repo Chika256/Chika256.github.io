@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import ProjectLinks from './ProjectLinks.astro';
+import TagList from './TagList.astro';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, summary, stack, highlight, label, image, imageAlt, featured } = project.data;
+---
+
+<article
+  class:list={[
+    'overflow-hidden rounded-lg border border-line',
+    featured ? 'grid bg-surface lg:grid-cols-[1.15fr_1fr]' : 'flex flex-col',
+  ]}
+>
+  <Image
+    src={image}
+    alt={imageAlt}
+    width={960}
+    height={600}
+    fit="cover"
+    widths={[400, 640, 960]}
+    sizes={featured ? '(min-width: 1024px) 590px, 92vw' : '(min-width: 1024px) 350px, (min-width: 640px) 46vw, 92vw'}
+    format="webp"
+    class:list={['w-full object-cover', 'aspect-[8/5]', featured && 'self-center']}
+  />
+  <div class:list={['flex flex-1 flex-col gap-4', featured ? 'justify-center p-6 sm:p-8' : 'p-5']}>
+    {label && <p class="text-sm text-muted">{label}</p>}
+    <h3 class={featured ? 'text-2xl' : 'text-xl'}>{title}</h3>
+    <p class="text-muted">{summary}</p>
+    <p class="border-l-2 border-accent pl-3 font-medium">{highlight}</p>
+    <TagList items={stack} label={`${title} stack`} />
+    <div class:list={[!featured && 'mt-auto pt-2']}><ProjectLinks project={project} caseStudy /></div>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; caseStudy?: boolean }
+const { project, caseStudy = false } = Astro.props;
+const { title, repo, devpost, demo, video, privateCode } = project.data;
+const page = `/projects/${project.id}/`;
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  {caseStudy && <a class="btn btn-primary" href={page} aria-label={`Case study: ${title}`}>Case study</a>}
+  {caseStudy && video && <a class="btn" href={`${page}#demo`} aria-label={`Video: ${title}`}>Video</a>}
+  {demo && <a class="btn" href={demo} aria-label={`Live demo: ${title}`}>Live demo</a>}
+  {repo && !privateCode && <a class="btn" href={repo} aria-label={`GitHub: ${title}`}>GitHub</a>}
+  {devpost && <a class="btn" href={devpost} aria-label={`Devpost: ${title}`}>Devpost</a>}
+  {privateCode && <span class="text-sm text-muted">University project, code private</span>}
+</div>
