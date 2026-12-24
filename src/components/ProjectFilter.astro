@@ -1,0 +1,28 @@
+---
+const options = [
+  { value: 'all', text: 'All' },
+  { value: 'software', text: 'Software' },
+  { value: 'data', text: 'Data' },
+];
+---
+
+<!-- Hidden until the script runs, so no dead buttons without JavaScript. -->
+<div id="project-filter" role="group" aria-label="Filter projects" class="mt-6 flex flex-wrap gap-3" hidden>
+  {options.map(({ value, text }) => (
+    <button type="button" class="btn aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent" data-filter={value} aria-pressed={value === 'all' ? 'true' : 'false'}>{text}</button>
+  ))}
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('#project-filter');
+  const buttons = filter?.querySelectorAll<HTMLButtonElement>('button') ?? [];
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const choice = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      cards.forEach((card) => (card.hidden = choice !== 'all' && card.dataset.category !== choice));
+    }),
+  );
+  if (filter) filter.hidden = false;
+</script>

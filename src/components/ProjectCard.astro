@@ -5,10 +5,11 @@ import ProjectLinks from './ProjectLinks.astro';
 import TagList from './TagList.astro';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, summary, stack, highlight, label, image, imageAlt, featured } = project.data;
+const { title, summary, stack, highlight, label, image, imageAlt, featured, category = 'software' } = project.data;
 ---
 
 <article
+  data-category={category}
   class:list={[
     'overflow-hidden rounded-lg border border-line',
     featured ? 'grid bg-surface lg:grid-cols-[1.15fr_1fr]' : 'flex flex-col',

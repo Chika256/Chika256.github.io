@@ -22,6 +22,7 @@ const projects = defineCollection({
         imageAlt: z.string(),
         featured: z.boolean(),
         order: z.number(),
+        category: z.enum(['software', 'data']).optional(), // shown as software when missing
       })
       .refine((p) => !(p.privateCode && p.repo), {
         message: 'A project with privateCode: true must not have a repo link.',

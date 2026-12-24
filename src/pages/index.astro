@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EmailLink from '../components/EmailLink.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
 import TagList from '../components/TagList.astro';
 import photo from '../assets/chika-edaki.jpg';
 import { site } from '../data/site';
@@ -75,6 +76,7 @@ const others = projects.filter((p) => !p.data.featured);
   <section id="projects" class="section">
     <div class="wrap">
       <h2 class="section-title">Projects</h2>
+      <ProjectFilter />
       <div class="mt-10 space-y-8">{featured.map((project) => <ProjectCard project={project} />)}</div>
       <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((project) => <ProjectCard project={project} />)}
