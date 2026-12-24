@@ -24,6 +24,7 @@ The source for **[chika256.github.io](https://chika256.github.io)**: a static si
 | [CycleNest](https://chika256.github.io/projects/cyclenest/) | Service-oriented backend for peer-to-peer rentals | Java 17, MongoDB, Docker |
 | [Mesh Training](https://chika256.github.io/projects/mesh-training/) | Recommends VR hardware packages, built with a client | JavaScript, Tailwind CSS, model-viewer |
 | [Savezy](https://chika256.github.io/projects/savezy/) | Personal-finance app from a hackathon team of 4 | Flask, Flutter, AWS EC2 |
+| [NHS Waiting Times](https://chika256.github.io/projects/nhs-waiting-times/) ([code](https://github.com/Chika256/NHS-waiting-times-dashboard)) | Three years of NHS waiting time data, cleaned and checked against official figures | Python, SQL, DuckDB, Streamlit |
 
 ## Measured results
 
