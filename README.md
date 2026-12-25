@@ -80,7 +80,7 @@ The site has a skip link, visible keyboard focus, semantic landmarks, reduced-mo
 | Types and content | `npm run check` | TypeScript, Astro or frontmatter has errors |
 | Build | `npm run build` | Any page cannot be generated |
 | Links | `npm run links` | An internal link is broken |
-| Lighthouse | `npm run lighthouse` | Any of the four category scores drops below 95 on the home page or two case studies |
+| Lighthouse | `npm run lighthouse` | The median of three runs drops below 95 in any of the four categories on the home page or two case studies |
 
 [Deployment](.github/workflows/deploy.yml) runs on every push to `main`, using GitHub's short-lived OIDC token, so there are no deploy secrets to store.
 
