@@ -4,6 +4,7 @@ summary: "What entry-level tech adverts in four UK regions really offer, which s
 stack: ["Python", "SQL", "DuckDB", "pandas", "Reed API", "Streamlit", "Plotly", "pytest", "GitHub Actions"]
 highlight: "Found that all 512 live \"trainee\" tech adverts on Reed in four UK regions were for training programmes, not jobs"
 repo: "https://github.com/Chika256/graduate-tech-jobs-analysis"
+demo: "https://graduate-tech-jobs-analysis-chika.streamlit.app/"
 privateCode: false
 image: "../../assets/projects/graduate-jobs-analysis.png"
 imageAlt: "The graduate tech jobs dashboard: region and role filters, four headline figures and a bar chart of training programmes against vacancies in four regions."

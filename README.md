@@ -25,7 +25,7 @@ The source for **[chika256.github.io](https://chika256.github.io)**: a static si
 | [Mesh Training](https://chika256.github.io/projects/mesh-training/) | Recommends VR hardware packages, built with a client | JavaScript, Tailwind CSS, model-viewer |
 | [Savezy](https://chika256.github.io/projects/savezy/) | Personal-finance app from a hackathon team of 4 | Flask, Flutter, AWS EC2 |
 | [NHS Waiting Times](https://chika256.github.io/projects/nhs-waiting-times/) ([code](https://github.com/Chika256/NHS-waiting-times-dashboard), [demo](https://nhs-waiting-times-dashboard-chika.streamlit.app/)) | Three years of NHS waiting time data, cleaned and checked against official figures | Python, SQL, DuckDB, Streamlit, Power BI |
-| [Graduate Tech Jobs](https://chika256.github.io/projects/graduate-jobs-analysis/) ([code](https://github.com/Chika256/graduate-tech-jobs-analysis)) | What entry-level tech adverts really offer, and how many are not jobs at all | Python, SQL, DuckDB, Reed API, Streamlit |
+| [Graduate Tech Jobs](https://chika256.github.io/projects/graduate-jobs-analysis/) ([code](https://github.com/Chika256/graduate-tech-jobs-analysis), [demo](https://graduate-tech-jobs-analysis-chika.streamlit.app/)) | What entry-level tech adverts really offer, and how many are not jobs at all | Python, SQL, DuckDB, Reed API, Streamlit |
 
 ## Measured results
 
