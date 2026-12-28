@@ -27,7 +27,7 @@ tests.
 
 <ol class="flow">
   <li><strong>User stories</strong> GitHub issues with Given/When/Then acceptance criteria</li>
-  <li><strong>Feature files</strong> 23 scenarios in plain English, tagged with their story</li>
+  <li><strong>Feature files</strong> 24 scenarios in plain English, tagged with their story</li>
   <li><strong>playwright-bdd</strong> Turns the scenarios into Playwright tests</li>
   <li><strong>Three browsers</strong> Chromium, Firefox and WebKit, with axe-core accessibility checks</li>
   <li><strong>Unit tests</strong> 71 checks on the validation rules, using Node's own test runner</li>
@@ -42,13 +42,14 @@ own postcode was not real. The scenarios matched the requirements, and the requi
 
 ## Results
 
-- **Three defects found and fixed.** Each has an issue, a failing test, and a pull request merged after CI passed.
-- **23 scenarios pass in each of three browsers,** along with 71 unit tests.
+- **Four defects found and fixed,** three by exploratory testing and one with a screen reader. Each has an issue, a failing test, and a pull request merged after CI passed.
+- **24 scenarios pass in each of three browsers,** along with 71 unit tests.
 - **The date of birth check was written test-first,** and the commit history shows the failing scenarios before the code.
-- **No accessibility failures found by axe-core** on the form, error and confirmation pages. It has not yet been
-  tested with a screen reader, which automated checks cannot replace.
+- **No accessibility failures found by axe-core** on the form, error and confirmation pages.
+- **Checked with the NVDA screen reader,** using a script that recorded each announcement. Two of the three date
+  boxes said "invalid entry" without saying why, which the automated checks had not picked up.
 
 ## What I would do next
 
-Test with a screen reader and with people who use one. Repeat every check on a server, and add contract tests
+Test with people who use a screen reader, and with VoiceOver. Repeat every check on a server, and add contract tests
 for the API between the two.
